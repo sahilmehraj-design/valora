@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valora Valley — Premium Kashmiri Dry Fruits</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for Social Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --brand:#0f4c5c; --brand-2:#e36414; --bg:#f7f8fb; --text:#23262b; --muted:#6b7280;
+      --card:#ffffff; --shadow:0 8px 24px rgba(0,0,0,.08); --radius:14px; --container:1200px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0} html,body{height:100%}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+    /* Header + Nav */
+    .site-header{position:sticky; top:0; z-index:50; background:#fff; box-shadow:var(--shadow)}
+    .nav-wrap{max-width:var(--container); margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:14px 20px}
+    .logo h1{font-size:1.25rem;color:var(--brand)}
+    nav a{text-decoration:none;color:var(--text);font-weight:600;padding:8px 12px;border-radius:999px;transition:.2s}
+    nav a:hover{background:#f1f5f9;color:var(--brand)} 
+    .nav-inline{display:flex;gap:8px;align-items:center}
+    .btn-cta{background:var(--brand);color:#fff !important} 
+    .btn-cta:hover{background:#0b3946}
+
+    /* Hamburger styles */
+    .hamburger {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: var(--brand);
+    }
+
+    /* Hero Carousel */
+    .hero{position:relative;width:100%;overflow:hidden;background:#000}
+    .slides{position:relative;height:56vw;max-height:520px;overflow:hidden}
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+    .slide img{width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+    .caption{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 20px}
+    .caption h2{color:#fff;font-size:clamp(1.6rem,3.2vw,2.4rem);margin-bottom:8px}
+    .caption p{color:#e5e7eb;max-width:900px;margin:0 auto}
+
+    /* Radios */
+    input[name="hero"]{display:none}
+    #s1:checked ~ .slides .slide:nth-child(1),
+    #s2:checked ~ .slides .slide:nth-child(2),
+    #s3:checked ~ .slides .slide:nth-child(3){opacity:1}
+
+    /* Dots */
+    .dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+    .dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.5);border:2px solid rgba(255,255,255,.9);cursor:pointer;transition:.2s}
+    #s1:checked ~ .dots label[for="s1"],
+    #s2:checked ~ .dots label[for="s2"],
+    #s3:checked ~ .dots label[for="s3"]{background:#fff}
+
+    /* Arrows */
+    .arrows{position:absolute;inset:0;pointer-events:none;z-index:3}
+    .arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(0,0,0,.25);display:none;align-items:center;justify-content:center;font-size:22px;color:#0b1220;cursor:pointer;pointer-events:auto;user-select:none;border:1px solid rgba(15,23,42,.15)}
+    .arrow:hover{background:#fff}
+    .arrow.prev{left:14px}.arrow.next{right:14px}
+    .arrow.prev::before{content:"‹"}.arrow.next::before{content:"›"}
+    #s1:checked ~ .arrows .a1{display:flex}
+    #s2:checked ~ .arrows .a2{display:flex}
+    #s3:checked ~ .arrows .a3{display:flex}
+
+    /* Main grid */
+    .container{max-width:var(--container);margin:0 auto;padding:28px 20px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px}
+    .section-head h3{font-size:1.4rem;color:#0f172a}
+    .section-head p{color:var(--muted);font-size:.95rem}
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+    .col-4{grid-column:span 4}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;height:100%}
+    .card img{width:100%;height:170px;object-fit:cover}
+    .card-body{padding:14px}
+    .card h4{font-size:1.05rem;margin-bottom:6px;color:#0b1220}
+    .card p{color:var(--muted);font-size:.95rem}
+    .badge{display:inline-block;font-size:.75rem;padding:6px 10px;border-radius:999px;background:#eef2ff;color:#3730a3;margin-top:8px}
+
+    /* Footer */
+    footer{background:#0b1220;color:#cbd5e1;margin-top:30px}
+    .footer-wrap{max-width:var(--container);margin:0 auto;padding:28px 20px;display:grid;gap:18px;grid-template-columns:repeat(12,1fr)}
+    .fcol{grid-column:span 3}
+    .fcol h5{color:#fff;font-size:1rem;margin-bottom:10px}
+    .fcol a{display:block;color:#cbd5e1;text-decoration:none;padding:4px 0;font-size:.95rem}
+    .fcol a:hover{color:#fff;text-decoration:underline}
+    .social{margin-top:12px;display:flex;gap:14px}
+    .social a{color:#cbd5e1;font-size:1.3rem;transition:.2s}
+    .social a:hover{color:#fff}
+    .footbar{border-top:1px solid #1f2937;padding:12px 20px;text-align:center;color:#94a3b8;font-size:.9rem}
+
+    /* Responsive */
+    @media (max-width:1024px){
+      .col-4{grid-column:span 6}.fcol{grid-column:span 6}.slides{max-height:460px}
+    }
+    @media (max-width:768px){
+      .hamburger{display:block;}
+      .nav-inline {
+        display:none;
+        flex-direction:column;
+        background:#fff;
+        position:absolute;
+        top:60px; /* header height */
+        right:20px;
+        width:220px;
+        box-shadow:var(--shadow);
+        border-radius:0 0 var(--radius) var(--radius);
+        padding:10px;
+        z-index:100;
+      }
+      .nav-inline a {
+        padding:12px;
+        margin:4px 0;
+      }
+      .nav-inline.show {
+        display:flex;
+      }
+    }
+    @media (max-width:640px){
+      .slides{height:64vw;max-height:380px}
+      .grid{grid-template-columns:repeat(6,1fr)}
+      .col-4{grid-column:span 6}
+      .fcol{grid-column:span 6}
+      .section-head{flex-direction:column;align-items:flex-start;gap:6px}
+      .arrow{width:38px;height:38px;font-size:20px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="nav-wrap">
+      <div class="logo"><h1>Valora Valley</h1></div>
+      
+      <!-- Hamburger button -->
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+      <!-- Navigation -->
+      <nav class="nav-inline" id="navbar">
+        <a href="#">Home</a>
+        <a href="#">About Us</a>
+        <a href="#">Products</a>
+        <a href="#">Contact</a>
+        <a href="#" class="btn-cta">Shop Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Carousel -->
+  <section class="hero">
+    <input type="radio" name="hero" id="s1" checked>
+    <input type="radio" name="hero" id="s2">
+    <input type="radio" name="hero" id="s3">
+
+    <div class="slides">
+      <div class="slide">
+        <img src="images/slide1.jpg" alt="Fresh Kashmiri Walnuts">
+        <div class="caption"><h2>Pure Kashmiri Goodness</h2><p>Handpicked walnuts, almonds, apricots & figs—fresh from the valley.</p></div>
+      </div>
+      <div class="slide">
+        <img src="images/slide2.jpg" alt="Assorted Dry Fruits">
+        <div class="caption"><h2>Heritage You Can Taste</h2><p>Traditional sourcing. Honest processing. Uncompromised quality.</p></div>
+      </div>
+      <div class="slide">
+        <img src="images/slide3.jpg" alt="Packaging Ready for Export">
+        <div class="caption"><h2>Growing Beyond Borders</h2><p>Supplying homes and retailers across India and the Gulf.</p></div>
+      </div>
+    </div>
+
+    <div class="arrows">
+      <label class="arrow prev a1" for="s3"></label>
+      <label class="arrow next a1" for="s2"></label>
+      <label class="arrow prev a2" for="s1"></label>
+      <label class="arrow next a2" for="s3"></label>
+      <label class="arrow prev a3" for="s2"></label>
+      <label class="arrow next a3" for="s1"></label>
+    </div>
+
+    <div class="dots">
+      <label class="dot" for="s1"></label>
+      <label class="dot" for="s2"></label>
+      <label class="dot" for="s3"></label>
+    </div>
+  </section>
+
+  <!-- Main Section -->
+  <main class="container">
+    <div class="section-head">
+      <h3>Featured Products</h3>
+      <p>Our bestsellers, loved for their taste and nutrition.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card col-4">
+        <img src="images/walnut.jpg" alt="Premium Walnuts">
+        <div class="card-body"><h4>Walnuts</h4><p>Omega-3 rich, crunchy and fresh—perfect for daily snacking & baking.</p><span class="badge">Kashmir Origin</span></div>
+      </article>
+
+      <article class="card col-4">
+        <img src="images/almond.jpg" alt="Crunchy Almonds">
+        <div class="card-body"><h4>Almonds</h4><p>Lightly sweet, nutrient-dense almonds sourced from trusted farms.</p><span class="badge">Grade A</span></div>
+      </article>
+
+      <article class="card col-4">
+        <img src="images/apricot.jpg" alt="Sun-dried Apricots">
+        <div class="card-body"><h4>Apricots</h4><p>Sun-dried for rich flavor—great for desserts and trail mixes.</p><span class="badge">No Added Sugar</span></div>
+      </article>
+
+      <article class="card col-4">
+        <img src="images/fig.jpg" alt="Dried Figs">
+        <div class="card-body"><h4>Figs</h4><p>Soft, honeyed and fiber-rich—a classic immunity booster.</p><span class="badge">Naturally Sweet</span></div>
+      </article>
+
+      <!-- ✅ New Saffron Card -->
+      <article class="card col-4">
+        <img src="images/saffron.jpg" alt="Premium Saffron">
+        <div class="card-body"><h4>Saffron</h4><p>Pure Kashmiri saffron strands—vivid in color, rich in aroma and unmatched in flavor.</p><span class="badge">Handpicked</span></div>
+      </article>
+
+      <article class="card col-4">
+        <img src="images/gift.jpg" alt="Gift Pack of Dry Fruits">
+        <div class="card-body"><h4>Gift Packs</h4><p>Elegant assortments for festivals, weddings and corporate gifting.</p><span class="badge">Customizable</span></div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-wrap">
+      <div class="fcol">
+        <h5>Valora Valley</h5>
+        <p>Premium Kashmiri dry fruits sourced with integrity and delivered with care.</p>
+
+        <!-- Social Icons -->
+        <div class="social">
+          <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="fcol"><h5>Company</h5><a href="#">About Us</a><a href="#">Sourcing</a><a href="#">Quality</a><a href="#">Careers</a></div>
+      <div class="fcol"><h5>Support</h5><a href="#">Contact</a><a href="#">Shipping</a><a href="#">Returns</a><a href="#">FAQ</a></div>
+      <div class="fcol"><h5>Legal</h5><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div>
+    </div>
+    <div class="footbar">© 2025 Valora Valley. All rights reserved.</div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navbar").classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
